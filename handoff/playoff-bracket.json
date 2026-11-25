@@ -1,0 +1,320 @@
+{
+  "event": "NSE WINTER 26",
+  "title": "DIVISION 1 PLAYOFFS - PLAYOFF GROUP 3",
+  "ours": "City Champions",
+  "format": "Single elimination, 14 teams (Playoff Group 3 of Division 1). Seeds 1 and 2 have a Round 1 bye.",
+  "source": "Seeds, playoff group and byes: NSE 'Rocket League NSE winter 26 Stage 2 Standings' sheet (Division 1 tab, not publicly shared), read 2026-11-25 after Week 6. Format and dates: https://nse.gg/tournaments/rocket-league-nse-winter-26---division-1 (overview and /schedule). NSE has not published the playoff bracket page yet (checked 2026-11-25); the pairings below are a projection using standard single-elimination seeding.",
+  "updated": "2026-11-25T19:11:47Z",
+  "rounds": [
+    {
+      "name": "ROUND 1",
+      "date": "TUE 1 DEC",
+      "bestOf": null,
+      "matches": [
+        {
+          "id": "R1M1",
+          "a": {
+            "name": "Hallam Hammerheads",
+            "seed": 8
+          },
+          "b": {
+            "name": "IC Trees of Green",
+            "seed": 9
+          },
+          "scoreA": null,
+          "scoreB": null,
+          "status": "upcoming",
+          "next": "QF1"
+        },
+        {
+          "id": "R1M2",
+          "a": {
+            "name": "Southampton Deluxe Menu",
+            "seed": 5
+          },
+          "b": {
+            "name": "Chargers Green",
+            "seed": 12
+          },
+          "scoreA": null,
+          "scoreB": null,
+          "status": "upcoming",
+          "next": "QF2"
+        },
+        {
+          "id": "R1M3",
+          "a": {
+            "name": "QMUL Esports",
+            "seed": 4
+          },
+          "b": {
+            "name": "Warwick Whimsy",
+            "seed": 13
+          },
+          "scoreA": null,
+          "scoreB": null,
+          "status": "upcoming",
+          "next": "QF2"
+        },
+        {
+          "id": "R1M4",
+          "a": {
+            "name": "Loughborough Lions",
+            "seed": 3
+          },
+          "b": {
+            "name": "Legion.RKC",
+            "seed": 14
+          },
+          "scoreA": null,
+          "scoreB": null,
+          "status": "upcoming",
+          "next": "QF3"
+        },
+        {
+          "id": "R1M5",
+          "a": {
+            "name": "Team Pigeon",
+            "seed": 6
+          },
+          "b": {
+            "name": "Megalodon Sharks",
+            "seed": 11
+          },
+          "scoreA": null,
+          "scoreB": null,
+          "status": "upcoming",
+          "next": "QF3"
+        },
+        {
+          "id": "R1M6",
+          "a": {
+            "name": "Plymouth Leviathans",
+            "seed": 7
+          },
+          "b": {
+            "name": "UoC RL Esports",
+            "seed": 10
+          },
+          "scoreA": null,
+          "scoreB": null,
+          "status": "upcoming",
+          "next": "QF4"
+        }
+      ]
+    },
+    {
+      "name": "QUARTERFINALS",
+      "date": "TUE 1 DEC",
+      "bestOf": null,
+      "matches": [
+        {
+          "id": "QF1",
+          "a": {
+            "name": "City Champions",
+            "seed": 1
+          },
+          "b": {
+            "name": "TBC",
+            "seed": null
+          },
+          "scoreA": null,
+          "scoreB": null,
+          "status": "upcoming",
+          "next": "SF1"
+        },
+        {
+          "id": "QF2",
+          "a": {
+            "name": "TBC",
+            "seed": null
+          },
+          "b": {
+            "name": "TBC",
+            "seed": null
+          },
+          "scoreA": null,
+          "scoreB": null,
+          "status": "upcoming",
+          "next": "SF1"
+        },
+        {
+          "id": "QF3",
+          "a": {
+            "name": "TBC",
+            "seed": null
+          },
+          "b": {
+            "name": "TBC",
+            "seed": null
+          },
+          "scoreA": null,
+          "scoreB": null,
+          "status": "upcoming",
+          "next": "SF2"
+        },
+        {
+          "id": "QF4",
+          "a": {
+            "name": "TBC",
+            "seed": null
+          },
+          "b": {
+            "name": "UoBeatYoAh",
+            "seed": 2
+          },
+          "scoreA": null,
+          "scoreB": null,
+          "status": "upcoming",
+          "next": "SF2"
+        }
+      ]
+    },
+    {
+      "name": "SEMIFINALS",
+      "date": "TUE 1 DEC",
+      "bestOf": null,
+      "matches": [
+        {
+          "id": "SF1",
+          "a": {
+            "name": "TBC",
+            "seed": null
+          },
+          "b": {
+            "name": "TBC",
+            "seed": null
+          },
+          "scoreA": null,
+          "scoreB": null,
+          "status": "upcoming",
+          "next": "F"
+        },
+        {
+          "id": "SF2",
+          "a": {
+            "name": "TBC",
+            "seed": null
+          },
+          "b": {
+            "name": "TBC",
+            "seed": null
+          },
+          "scoreA": null,
+          "scoreB": null,
+          "status": "upcoming",
+          "next": "F"
+        }
+      ]
+    },
+    {
+      "name": "FINAL",
+      "date": "TUE 1 DEC",
+      "bestOf": null,
+      "matches": [
+        {
+          "id": "F",
+          "a": {
+            "name": "TBC",
+            "seed": null
+          },
+          "b": {
+            "name": "TBC",
+            "seed": null
+          },
+          "scoreA": null,
+          "scoreB": null,
+          "status": "upcoming",
+          "next": null
+        }
+      ]
+    }
+  ],
+  "standings": [
+    {
+      "rank": 21,
+      "team": "City Champions",
+      "points": 18,
+      "groupSeed": 1
+    },
+    {
+      "rank": 22,
+      "team": "UoBeatYoAh",
+      "points": 18,
+      "groupSeed": 2
+    },
+    {
+      "rank": 23,
+      "team": "Loughborough Lions",
+      "points": 17,
+      "groupSeed": 3
+    },
+    {
+      "rank": 24,
+      "team": "QMUL Esports",
+      "points": 17,
+      "groupSeed": 4
+    },
+    {
+      "rank": 25,
+      "team": "Southampton Deluxe Menu",
+      "points": 14,
+      "groupSeed": 5
+    },
+    {
+      "rank": 26,
+      "team": "Team Pigeon",
+      "points": 12,
+      "groupSeed": 6
+    },
+    {
+      "rank": 27,
+      "team": "Plymouth Leviathans",
+      "points": 10,
+      "groupSeed": 7
+    },
+    {
+      "rank": 28,
+      "team": "Hallam Hammerheads",
+      "points": 8,
+      "groupSeed": 8
+    },
+    {
+      "rank": 29,
+      "team": "IC Trees of Green",
+      "points": 7,
+      "groupSeed": 9
+    },
+    {
+      "rank": 30,
+      "team": "UoC RL Esports",
+      "points": 5,
+      "groupSeed": 10
+    },
+    {
+      "rank": 31,
+      "team": "Megalodon Sharks",
+      "points": 3,
+      "groupSeed": 11
+    },
+    {
+      "rank": 32,
+      "team": "Chargers Green",
+      "points": 2,
+      "groupSeed": 12
+    },
+    {
+      "rank": 33,
+      "team": "Warwick Whimsy",
+      "points": null,
+      "groupSeed": 13
+    },
+    {
+      "rank": 34,
+      "team": "Legion.RKC",
+      "points": null,
+      "groupSeed": 14
+    }
+  ],
+  "notes": "PROVISIONAL. CONFIRMED by NSE (Stage 2 standings sheet, 2026-11-25): Division 1 playoff groups, each team's overall rank and Stage 2 points, and that seeds 1-2 of Group 3 (City Champions, UoBeatYoAh) have 1 bye; NSE's overview says playoffs are single elimination with byes for top performers, and the schedule lists playoffs on Tuesday 1 Dec and finals weekend 5/6 Dec (provisional). PROJECTED by us: all pairings and bracket slots (standard seeding 3v14, 4v13, 5v12, 6v11, 7v10, 8v9; QF1 = seed 1 v W(8v9); QF2 = W(5v12) v W(4v13); QF3 = W(3v14) v W(6v11); QF4 = W(7v10) v seed 2). NOT PUBLISHED: best-of per round (bestOf null), match times, and the date of each individual round (all rounds shown as TUE 1 DEC by default; later rounds may be on the finals weekend). Warwick Whimsy and Legion.RKC are teams promoted from Division 2 with no Division 1 points (null). Ties: City Champions are listed above UoBeatYoAh on 18 points and Loughborough Lions above QMUL on 17 as in NSE's sheet order. No match has been played; all scores are null. Replace with NSE's official bracket once it appears."
+}
