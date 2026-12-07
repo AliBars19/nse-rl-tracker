@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Imported post maker, reference code until it is ported into src/.
+    "handoff/nse-socials/**",
   ]),
 ]);
 
