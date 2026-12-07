@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>NSE Socials render</title>
+  <link rel="stylesheet" href="/styles/base.css">
+  <style>
+    html, body { margin: 0; padding: 0; background: #0b0b0a; overflow: hidden; }
+    #post { position: absolute; left: 0; top: 0; }
+    #error { position: absolute; inset: 40px; color: #fff; font: 600 28px/1.3 'IBM Plex Sans', sans-serif; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <div id="post"></div>
+  <script type="module">
+    // Renders one job (?job=<id>) or a template sample (?template=<id>) at the exact
+    // canvas size. Sets body[data-ready="1"] when fonts, images and fitText are done;
+    // the exporter (lib/exporter.js) waits for that flag before it captures.
+    import { mountPost } from '/core/dom.js';
+
+    const params = new URLSearchParams(location.search);
+    const jobId = params.get('job');
+
+    async function main() {
+      await new Promise((resolve) => (document.readyState === 'complete' ? resolve() : addEventListener('load', resolve, { once: true })));
+      let spec = { template: params.get('template'), data: null, options: {} };
+      if (jobId) {
+        const res = await fetch('/api/jobs/' + encodeURIComponent(jobId));
+        if (!res.ok) throw new Error('Job not found: ' + jobId);
+        spec = await res.json();
+      }
+      if (!/^f\d{2}-[a-z0-9-]+$/.test(spec.template ?? '')) throw new Error('Bad template id');
+      const tpl = (await import('/templates/' + spec.template + '.js')).default;
+      await mountPost(document.getElementById('post'), tpl, spec.data ?? tpl.sample, spec.options ?? {});
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      document.body.dataset.ready = '1';
+    }
+
+    main().catch((err) => {
+      console.error(err);
+      const box = document.createElement('div');
+      box.id = 'error';
+      box.textContent = 'Render failed: ' + err.message;
+      document.body.append(box);
+      document.body.dataset.error = err.message;
+    });
+  </script>
+</body>
+</html>

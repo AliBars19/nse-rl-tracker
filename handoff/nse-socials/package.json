@@ -1,0 +1,14 @@
+{
+  "name": "nse-socials",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local Instagram post editor for City Esports NSE matches",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
