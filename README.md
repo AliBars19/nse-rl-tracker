@@ -25,6 +25,8 @@ W5 W 3–2 QMUL Esports, W 3–1 Nottingham Archers, L 0–3 I'm Steel Standing 
 W5 W 3–0 UoB Pigeons, W 3–2 CMET Archers, L 2–3 Herts RL Team 1 = **10**; 38 in all including Stage 1's 10, 3rd in the Swiss. These need **Admin → Overview → Update from NSE** to reach the site.
 **The Stage 2 standings sheet is private** (not link-shared), so the app cannot fetch it: download a tab (File → Download → CSV) and paste it on Admin → Imports → Standings sheet.
 
+**NSE Socials** (Admin → Socials) makes Instagram posts as PNGs in the browser: a standalone tool that reads no site data, see docs/socials.md.
+
 **Replay analysis** (Ali asks for write-ups after each night): method, scripts (`scripts/analysis/`) and findings so far are in **docs/analysis.md**.
 Claude can only run the deep version on raw `.replay` files Ali sends as a zip into the chat; without them it reads ballchasing's public replay pages.
 

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>NSE Socials render</title>
+  <link rel="stylesheet" href="/socials/styles/base.css">
+  <style>
+    html, body { margin: 0; padding: 0; background: #0b0b0a; overflow: hidden; }
+    #post { position: absolute; left: 0; top: 0; }
+    #error { position: absolute; inset: 40px; color: #fff; font: 600 28px/1.3 'IBM Plex Sans', sans-serif; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <div id="post"></div>
+  <script type="module">
+    // The bare page that renders one post at its exact canvas size and saves it as a PNG.
+    // The editor loads it in a hidden iframe and sends { type: 'export', id, template, data,
+    // options }; this page renders the post (fonts, images and fitText finished), captures it
+    // in the browser at 2x and sends the PNG back as { type: 'exported', id, blob }.
+    // Opened by hand, ?template=<id> shows that format's sample (for checking a template).
+    import { mountPost } from '/socials/core/dom.js';
+    import { domToBlob } from '/socials/vendor/modern-screenshot.mjs';
+
+    const SCALE = 2;
+    const nextFrame = () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
+    async function render(spec) {
+      if (!/^f\d{2}-[a-z0-9-]+$/.test(spec.template ?? '')) throw new Error('Bad template id');
+      const tpl = (await import('/socials/templates/' + spec.template + '.js')).default;
+      const post = await mountPost(document.getElementById('post'), tpl, spec.data ?? tpl.sample, spec.options ?? {});
+      await nextFrame();
+      document.body.dataset.ready = '1';
+      return { tpl, post };
+    }
+
+    function fail(err) {
+      console.error(err);
+      const box = document.createElement('div');
+      box.id = 'error';
+      box.textContent = 'Render failed: ' + err.message;
+      document.body.append(box);
+      document.body.dataset.error = err.message;
+    }
+
+    const template = new URLSearchParams(location.search).get('template');
+    if (template) {
+      addEventListener('load', () => render({ template }).catch(fail), { once: true });
+    }
+
+    addEventListener('message', async (event) => {
+      if (event.origin !== location.origin || event.data?.type !== 'export') return;
+      const { id, template: templateId, data, options } = event.data;
+      try {
+        const { tpl, post } = await render({ template: templateId, data, options });
+        const [width, height] = tpl.size;
+        const blob = await domToBlob(post, { scale: SCALE, width, height, type: 'image/png', backgroundColor: null });
+        event.source.postMessage({ type: 'exported', id, blob, width: width * SCALE, height: height * SCALE }, location.origin);
+      } catch (err) {
+        fail(err);
+        event.source.postMessage({ type: 'export-failed', id, error: err.message }, location.origin);
+      }
+    });
+
+    // Tell a parent that is waiting (the editor's hidden iframe) that exports are accepted.
+    if (parent !== window) addEventListener('load', () => parent.postMessage({ type: 'render-ready' }, location.origin), { once: true });
+  </script>
+</body>
+</html>

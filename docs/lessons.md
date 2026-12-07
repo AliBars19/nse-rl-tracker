@@ -70,3 +70,9 @@ Things that went wrong once and how they were fixed, so nobody has to rediscover
 - **The Winter 26 standings sheet is private** (not link-shared): `…/export?format=csv` answers 400, so Admin → Imports needs the tab pasted as CSV (File → Download → CSV). `SHEET_GIDS` is empty for that reason; `sheetCsvUrl` returns null and the loader says so. Division 1 and the Swiss tab parse with the Spring layouts unchanged (`sheet.test.ts`, fixtures in `seed-data/winter-26`).
 - **Don't assume how many teams move each week.** Week 3 promoted and demoted four from each division, Week 4 on only two (Division 1 split into two pods). Points and moves come from NSE's Points round, not from a model, which is why Division 1 and the Swiss have no ladder in `rulesets.ts`.
 - **A bare "Promoted" / "Demoted" cell** (no tier named, as on the Winter Swiss tab) is `promoted_out` / `relegated_out`.
+
+## NSE Socials (post maker)
+- **A static tool inside the app, not a rewrite**: the editor and its 15 templates are plain ES modules, so they live in `public/socials/` and the admin page shows them in an iframe. That kept every format pixel-identical to the local tool; the exports match a direct Chrome render of each format to within anti-aliasing.
+- **Export in the browser means rendering in the page that will be captured**: `render.html` renders the post in a hidden iframe and captures it there (fonts, images and fitText finished first), instead of capturing the editor's scaled preview. A scaled or restyled preview would not match the exports.
+- **Object URLs need allowing**: `safeUrl` only let `/`, http(s) and `data:image` URLs into CSS, so photos added in the browser (`blob:`) came out as a flat placeholder until it allowed `blob:`.
+
