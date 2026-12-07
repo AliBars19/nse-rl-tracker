@@ -44,6 +44,10 @@ detail → players.
 - [x] Deploy to Vercel production: https://nse-rl-tracker.vercel.app (every merge to `main` deploys)
 - [x] README, docs/setup.md, docs/points-engine.md, docs/data-model.md
 
+## NSE Socials (added 7 Dec 2026)
+- [x] Post maker in Admin → Socials: 15 formats, photos kept in the browser, PNG export in the browser (docs/socials.md)
+- [ ] Ali: compare each format's export with the old local Chrome exports by eye; send any that differ
+
 ## Winter 26 (added 21 Oct 2026)
 - [x] Season created on the live site; rosters and two scrims entered
 - [x] Import Week 1 / Stage 1 from NSE (the replay sorter fetches it; Champions finished 4–2 → Division 1, Commanders in Swiss Group 3)
