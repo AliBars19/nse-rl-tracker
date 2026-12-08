@@ -48,6 +48,11 @@ detail → players.
 - [x] Post maker in Admin → Socials: 15 formats, photos kept in the browser, PNG export in the browser (docs/socials.md)
 - [ ] Ali: compare each format's export with the old local Chrome exports by eye; send any that differ
 
+## Winter 26 finished (8 Dec 2026)
+- [x] Season over for both teams, recorded in the README: Champions 21st in Division 1 (18 pts), lost the Playoff Group 3 Final 0–4 to UoBeatYoAh; Commanders 2nd in the Swiss (48 pts), no playoffs
+- [ ] Ali: Admin → Overview → Update from NSE (Week 6 and any playoff matches the importer can reach), then Seasons → Mark finished for Winter 26 so the site says "Finished 21st" instead of "Currently 21st"
+- [ ] Spring 27: when NSE announces it, Admin → Overview → create the season (tick "also mark Winter 26 finished") and follow docs/setup.md
+
 ## Winter 26 (added 21 Oct 2026)
 - [x] Season created on the live site; rosters and two scrims entered
 - [x] Import Week 1 / Stage 1 from NSE (the replay sorter fetches it; Champions finished 4–2 → Division 1, Commanders in Swiss Group 3)
@@ -65,7 +70,7 @@ detail → players.
 - [x] Extra-stats query works on the live database (boost/speed/demos show on player pages)
 - [ ] Confirm "Watch in 3D" opens the viewer tab for a signed-in ballchasing user (signed-out visitors may only get the stats page)
 - [ ] Commanders Week 2 (27 Oct) results/replays and a Commanders write-up; Champions' overtime shot split needs the raw 27 Oct replays (docs/analysis.md)
-- [ ] Stage 2: import divisions and decide the Winter 26 ruleset once NSE publishes them (weeks 3–6 from 3 Nov)
+- [x] Stage 2: Winter 26 divisions imported from NSE's Points rounds; no single Division 1 or Swiss ladder (weeks 3–6, docs/points-engine.md)
 
 ## Open questions for Ali
 
