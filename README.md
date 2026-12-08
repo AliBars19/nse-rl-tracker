@@ -9,9 +9,17 @@ Rocket League teams in the NSE (National Student Esports) weekly tournament:
 Public to read; one admin (Ali) enters results and uploads replays. Built with Next.js 16
 (App Router), Supabase (Postgres + Auth + RLS) and the ballchasing.com API, hosted on Vercel.
 
-## Start here: current state (Winter 26, as of 19 Nov 2026)
+## Start here: current state (Winter 26, as of 8 Dec 2026)
 
 Read this first. It answers the questions that otherwise get re-asked every session.
+
+**Winter 26 is over for both teams (8 Dec 2026).**
+- **City Champions** finished **21st in Division 1 on 18 points** (Week 6: W 3–1 Megalodon Sharks, W 3–1 Nottingham Archers, L 1–3 I'm Steel Standing = 6) and stayed up. In the playoffs they were seed 1 of Playoff Group 3 and
+  had a Last 16 bye (W 1–0), then won the Quarter Final 4–2 against IC Trees of Green and the Semi Final 4–2 against Warwick Whimsy (both 1 Dec) and **lost the Final 0–4 to UoBeatYoAh** (5 Dec).
+- **City Commanders** finished **2nd in the Swiss on 48 points** (Week 6: W 3–1 Plymouth Leviathans II, W 3–0 UWE Sea Stags Hot Pink RL, L 1–3 Soton Psycho in Round 3 = 10, so no promotion to Division 2) and did not make the playoffs.
+  Exe-it Strategy topped the Swiss on 50. Soton Psycho, Brunel Esports, Keele Krackens T1 and Solent Cardinals were the four promoted in Week 6.
+- Source: NSE's Stage 2 standings sheet (private, read 25 Nov) and Ali's screenshot of Champions' playoff matches (NSE match IDs 197877, 197885, 197889, 197891). Nothing was stored in the database for the playoffs or Week 6;
+  to show them on the site Ali runs **Admin → Overview → Update from NSE** (Week 6) and marks the season finished under Seasons.
 
 **Live site:** https://nse-rl-tracker.vercel.app (Vercel; every merge to `main` deploys).
 Winter 26 is **already created and current** (`/winter-26/champions`, `/winter-26/commanders`) with both rosters, two scrims and Stage 1
