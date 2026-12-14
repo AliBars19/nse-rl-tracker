@@ -1,7 +1,7 @@
 import { unstable_doesMiddlewareMatch } from "next/experimental/testing/server";
 import { NextRequest } from "next/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { config, proxy } from "./proxy";
+import { config, middleware } from "./middleware";
 
 type CookieAdapter = {
   setAll: (toSet: { name: string; value: string; options: object }[], headers?: Record<string, string>) => void;
@@ -33,18 +33,18 @@ describe("session refresh", () => {
 
   it("does nothing without Supabase configured", async () => {
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "");
-    await proxy(request("sb-token=old"));
+    await middleware(request("sb-token=old"));
     expect(createServerClient).not.toHaveBeenCalled();
   });
 
   it("skips visitors who carry no auth cookie", async () => {
-    await proxy(request("theme=dark"));
+    await middleware(request("theme=dark"));
     expect(createServerClient).not.toHaveBeenCalled();
   });
 
   it("sends rotated cookies to both the page and the browser", async () => {
     const req = request("sb-token=old");
-    const res = await proxy(req);
+    const res = await middleware(req);
     expect(getClaims).toHaveBeenCalledOnce();
     expect(req.cookies.get("sb-token")?.value).toBe("rotated");
     expect(res.cookies.get("sb-token")?.value).toBe("rotated");
@@ -54,7 +54,7 @@ describe("session refresh", () => {
   it("accepts the older anon key name", async () => {
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", "");
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY", "anon");
-    await proxy(request("sb-token=old"));
+    await middleware(request("sb-token=old"));
     expect(createServerClient).toHaveBeenCalledWith("https://project.supabase.test", "anon", expect.anything());
   });
 

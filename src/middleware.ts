@@ -4,8 +4,11 @@ import { NextResponse, type NextRequest } from "next/server";
 /**
  * Keeps the Supabase auth session fresh (rotating cookies) before pages render.
  * Without Supabase configured it does nothing.
+ *
+ * Next 16 prefers `proxy.ts`, but that always runs on Node.js, which @opennextjs/cloudflare only
+ * supports experimentally. `middleware.ts` (deprecated, still supported) keeps the Edge runtime.
  */
-export async function proxy(request: NextRequest) {
+export async function middleware(request: NextRequest) {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
   if (!url || !key) return NextResponse.next();

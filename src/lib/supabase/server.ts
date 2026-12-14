@@ -14,7 +14,7 @@ export async function sessionClient(): Promise<SupabaseClient> {
         try {
           for (const { name, value, options } of toSet) cookieStore.set(name, value, options);
         } catch {
-          // Called from a Server Component: cookies are read-only there. proxy.ts refreshes sessions.
+          // Called from a Server Component: cookies are read-only there. middleware.ts refreshes sessions.
         }
       },
     },
