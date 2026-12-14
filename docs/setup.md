@@ -59,7 +59,8 @@ The repo builds for Workers with `@opennextjs/cloudflare` (`wrangler.jsonc`, `op
 | `BALLCHASING_TOKEN`, `BALLCHASING_VISIBILITY`, `ADMIN_EMAIL` | at **run** time | `npx wrangler secret put NAME` |
 
 **Never deploy from a checkout that has secrets in a `.env*` file.** The OpenNext build copies every
-value from `.env`, `.env.production`, `.env.local` and `.env.production.local` into the Worker.
+value from every `.env*` mode file (`.env`, `.env.local`, and the `production`, `development` and `test`
+variants with and without `.local`) into the Worker.
 Deploy from a fresh clone whose only env file is `.env.production.local` with the two public values.
 (`vercel env pull` leaves a `VERCEL_OIDC_TOKEN` in `.env.local`; that would be copied too.)
 For `npm run preview`, server-only values go in `.dev.vars` (ignored by git).
@@ -85,7 +86,9 @@ expect these to fail:
 - **Replay upload** is near the CPU limit: parsing a 2 MB upload alone took about 9.5 ms in local tests.
 
 Public pages made 13 to 16 Supabase calls and used about 3 to 4 ms CPU each in local tests (warm,
-on a desktop CPU, with a small test database, so treat it as a rough guide).
+on a desktop CPU, with a small test database, so treat it as a rough guide). The season picker `/` is the
+exception: it loads every season, about 3 calls plus 10 per season (23 today with 2 seasons), so on Free it
+would pass 50 at 5 seasons.
 
 ## 5. Weekly routine (during a season)
 
