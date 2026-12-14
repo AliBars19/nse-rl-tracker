@@ -29,7 +29,7 @@ export default async function AdminHome() {
         <h1 className="m-0 font-display text-4xl font-bold uppercase">{ds.season.name}</h1>
         <span className="text-sm text-muted">{seasons.length} season{seasons.length === 1 ? "" : "s"} in the database</span>
       </div>
-      {!ballchasingToken() && <Notice tone="error">BALLCHASING_TOKEN is not set, so replay uploads will fail. Add it in Vercel → Settings → Environment Variables.</Notice>}
+      {!ballchasingToken() && <Notice tone="error">BALLCHASING_TOKEN is not set, so replay uploads will fail. Add it to the environment variables of the site (docs/setup.md).</Notice>}
 
       <div className="grid gap-6 md:grid-cols-2">
         {TEAM_KEYS.map((key) => {
