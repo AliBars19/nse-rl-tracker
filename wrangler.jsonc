@@ -7,7 +7,10 @@
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {
     "directory": ".open-next/assets",
-    "binding": "ASSETS"
+    "binding": "ASSETS",
+    // Serve public/*.html at its exact path, as Next does. The default would redirect
+    // /socials/index.html and /socials/render.html (used by Admin → Socials).
+    "html_handling": "none"
   },
   "observability": {
     "enabled": true
