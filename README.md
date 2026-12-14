@@ -7,7 +7,8 @@ Rocket League teams in the NSE (National Student Esports) weekly tournament:
 - **City Commanders**: Swiss in Spring 26
 
 Public to read; one admin (Ali) enters results and uploads replays. Built with Next.js 16
-(App Router), Supabase (Postgres + Auth + RLS) and the ballchasing.com API, hosted on Vercel.
+(App Router), Supabase (Postgres + Auth + RLS) and the ballchasing.com API, hosted on Vercel. The code also builds for Cloudflare
+Workers (`@opennextjs/cloudflare`), but the site is **not deployed there yet** (docs/setup.md).
 
 ## Start here: current state (Winter 26, as of 8 Dec 2026)
 
@@ -50,6 +51,7 @@ npm install
 npm run dev          # http://localhost:3000 → /spring-26/champions
 npm test             # engine + importer tests (Vitest)
 npm run typecheck && npm run lint
+npm run preview      # build for Cloudflare Workers and run it locally in the Workers runtime
 ```
 
 `/` is a season picker; each season links to both teams. With no environment variables the site runs **read-only on the bundled Spring 26 snapshot**
@@ -77,7 +79,7 @@ admin area: see **[docs/setup.md](docs/setup.md)**.
 
 ## Docs
 
-- [docs/setup.md](docs/setup.md): Supabase, Vercel, admin account, ballchasing token
+- [docs/setup.md](docs/setup.md): Supabase, hosting (Vercel today, Cloudflare Workers prepared), admin account, ballchasing token
 - [docs/points-engine.md](docs/points-engine.md): how nights are scored, derived stats, scenarios, known anomalies
 - [docs/data-model.md](docs/data-model.md): tables, why they look like this, RLS
 - [TODO.md](TODO.md): build checklist and **open questions for Ali**

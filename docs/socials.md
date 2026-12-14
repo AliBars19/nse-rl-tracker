@@ -10,7 +10,7 @@ format from a bracket file; that was removed on purpose.)
 - `src/app/admin/(panel)/socials/page.tsx` shows it in an iframe inside the admin chrome, so the page is behind the admin login. The files under `/socials/` are public by URL, but they hold
   only code and brand assets, never data.
 - **Photos stay in the browser** (`photos.js`): a file is stored as a Blob in IndexedDB (keyed by a hash of its content) and shown through an object URL. Saved posts refer to it as
-  `idb:<key>`. Text and options are autosaved per format in localStorage. Nothing is uploaded to Supabase or Vercel. Clearing the browser's site data clears the photos; a post
+  `idb:<key>`. Text and options are autosaved per format in localStorage. Nothing is uploaded to Supabase or the web host. Clearing the browser's site data clears the photos; a post
   whose photo is gone opens with that photo field empty.
 - **Export happens in the browser** (`render.html`): the editor loads that page in a hidden iframe, which renders the post at its exact canvas size (fonts loaded, images decoded,
   `fitText` done), then captures it to a PNG at 2x (2160 x 2880, or 2160 x 3840 for the 9:16 reel cover) with [modern-screenshot](https://github.com/qq15725/modern-screenshot)

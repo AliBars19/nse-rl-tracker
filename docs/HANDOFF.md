@@ -37,6 +37,10 @@ Desktop and phone matter equally. The look is a **dark esports broadcast style (
 
 ## 2. Decisions already made
 
+> **REVISED 14 Dec 2026:** hosting is being moved from Vercel to **Cloudflare Workers** with
+> `@opennextjs/cloudflare`. The code is ready on branch `chore/cloudflare-workers`; the site still runs
+> on Vercel until the steps in docs/setup.md §4b are done.
+
 | Decision | Choice | Why |
 |---|---|---|
 | Framework | **Next.js (App Router, TypeScript)** on Vercel | Server routes keep API keys private; good Vercel fit |

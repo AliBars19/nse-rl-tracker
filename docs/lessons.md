@@ -71,6 +71,13 @@ Things that went wrong once and how they were fixed, so nobody has to rediscover
 - **Don't assume how many teams move each week.** Week 3 promoted and demoted four from each division, Week 4 on only two (Division 1 split into two pods). Points and moves come from NSE's Points round, not from a model, which is why Division 1 and the Swiss have no ladder in `rulesets.ts`.
 - **A bare "Promoted" / "Demoted" cell** (no tier named, as on the Winter Swiss tab) is `promoted_out` / `relegated_out`.
 
+## Cloudflare Workers (prepared 14 Dec 2026, not deployed yet)
+
+- **Keep `src/middleware.ts`, don't rename it to `proxy.ts`.** Next 16 prints a deprecation warning, but `proxy.ts` always runs on Node.js, which the Cloudflare adapter only supports experimentally.
+- **OpenNext copies `.env*` values into the Worker.** Build for deploy with no secrets in any env file (docs/setup.md §4b).
+- **Cloudflare redirects `*.html` asset URLs by default.** `assets.html_handling: "none"` keeps `/socials/index.html` and `/socials/render.html` at their exact paths, as Next serves them.
+- **Count Supabase calls before adding admin actions.** Each `adminDataset()` is about 16 requests and Workers Free stops at 50 per request.
+
 ## NSE Socials (post maker)
 - **A static tool inside the app, not a rewrite**: the editor and its 15 templates are plain ES modules, so they live in `public/socials/` and the admin page shows them in an iframe. That kept every format pixel-identical to the local tool; the exports match a direct Chrome render of each format to within anti-aliasing.
 - **Export in the browser means rendering in the page that will be captured**: `render.html` renders the post in a hidden iframe and captures it there (fonts, images and fitText finished first), instead of capturing the editor's scaled preview. A scaled or restyled preview would not match the exports.
