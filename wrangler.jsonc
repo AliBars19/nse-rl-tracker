@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nse-rl-tracker",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-08",
+  // global_fetch_strictly_public: fetch() to our own hostname goes through the public internet.
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS",
+    // Serve public/*.html at its exact path, as Next does. The default would redirect
+    // /socials/index.html and /socials/render.html (used by Admin → Socials).
+    "html_handling": "none"
+  },
+  "observability": {
+    "enabled": true
+  }
+}

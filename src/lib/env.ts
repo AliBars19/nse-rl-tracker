@@ -25,7 +25,7 @@ export function ballchasingToken(): string | undefined {
 export type Visibility = "public" | "unlisted" | "private";
 
 /**
- * Turn what someone typed into Vercel into a value ballchasing accepts ('Public', ' public ' and '"public"'
+ * Turn what someone typed into the host's settings into a value ballchasing accepts ('Public', ' public ' and '"public"'
  * all mean public). Anything unrecognised, including empty, is 'unlisted' instead of an "invalid visibility" error.
  */
 export function parseVisibility(raw: string | undefined): Visibility {

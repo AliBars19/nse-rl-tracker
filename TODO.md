@@ -48,6 +48,11 @@ detail → players.
 - [x] Post maker in Admin → Socials: 15 formats, photos kept in the browser, PNG export in the browser (docs/socials.md)
 - [ ] Ali: compare each format's export with the old local Chrome exports by eye; send any that differ
 
+## Move to Cloudflare Workers (code ready 14 Dec 2026, not deployed)
+- [x] OpenNext adapter, Edge middleware, Next 16.4.6, checked locally in the Workers runtime
+- [ ] Ali: choose Workers Free or Paid ($5 a month); see the limits in docs/setup.md §4b
+- [ ] Ali: deploy and check the workers.dev site (docs/setup.md §4b), then disconnect Vercel and update the README and the auto-merge rule
+
 ## Winter 26 finished (8 Dec 2026)
 - [x] Season over for both teams, recorded in the README: Champions 21st in Division 1 (18 pts), lost the Playoff Group 3 Final 0–4 to UoBeatYoAh; Commanders 2nd in the Swiss (48 pts), no playoffs
 - [ ] Ali: Admin → Overview → Update from NSE (Week 6 and any playoff matches the importer can reach), then Seasons → Mark finished for Winter 26 so the site says "Finished 21st" instead of "Currently 21st"

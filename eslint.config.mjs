@@ -11,6 +11,8 @@ const eslintConfig = defineConfig([
     ".next/**",
     "out/**",
     "build/**",
+    ".open-next/**",
+    ".wrangler/**",
     "next-env.d.ts",
     // NSE Socials post maker: plain browser JavaScript served as static files, see docs/socials.md.
     "public/socials/**",

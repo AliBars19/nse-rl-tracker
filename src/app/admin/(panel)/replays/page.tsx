@@ -109,7 +109,7 @@ export default async function ReplaysAdmin({ searchParams }: PageProps<"/admin/r
   }
   return (
     <>
-      {!ballchasingToken() && <Notice tone="error">BALLCHASING_TOKEN is not set: uploads will fail. Add it in Vercel → Settings → Environment Variables.</Notice>}
+      {!ballchasingToken() && <Notice tone="error">BALLCHASING_TOKEN is not set: uploads will fail. Add it to the environment variables of the site (docs/setup.md).</Notice>}
       <AdminCard title="Sort and upload a night" id="sort">
         <p className="m-0 text-sm text-text-3">
           Drop every replay from the night in one go, whichever team they came from. Each file is read to work out which NSE series

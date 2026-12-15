@@ -13,7 +13,7 @@ const Meta = z.object({
   ourColour: z.enum(["auto", "blue", "orange"]),
 });
 
-/** One .replay per request (Vercel caps request bodies at ~4.5 MB; replays are ~1–2 MB). */
+/** One .replay per request (replays are ~1–2 MB; Vercel caps request bodies at ~4.5 MB, Cloudflare at 100 MB on Free). */
 export async function POST(req: Request) {
   let db;
   try {
