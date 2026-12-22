@@ -12,6 +12,8 @@
     // /socials/index.html and /socials/render.html (used by Admin → Socials).
     "html_handling": "none"
   },
+  "workers_dev": true,
+  "routes": [{ "pattern": "nse.alibars.dev", "custom_domain": true }],
   "observability": {
     "enabled": true
   }
